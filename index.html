@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe Alert 360</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN -->
+<div id="login" class="screen active">
+
+  <div class="logo-area">
+    <div class="logo-box">
+      <span class="material-symbols-outlined main-icon">shield</span>
+    </div>
+    <h1>SAFE ALERT 360</h1>
+    <p class="sub">Sistema de alerta y respuesta inmediata</p>
+  </div>
+
+  <div class="huella-box">
+    <div class="scan-line"></div>
+    <div class="huella">✋</div>
+  </div>
+
+  <button class="btn blue big" onclick="iniciarSesion()">
+    🔒 INGRESAR CON HUELLA
+  </button>
+
+  <div class="line-text">o inicia sesión con</div>
+
+  <input id="loginDni" maxlength="8" placeholder="DNI">
+  <input id="loginNombre" placeholder="Nombre">
+
+  <p id="errorLogin"></p>
+
+  <button class="btn ghost" onclick="iniciarSesion()">INGRESAR</button>
+  <button class="btn orange" onclick="ir('registro')">REGISTRARSE</button>
+
+</div>
+
+<!-- 📝 REGISTRO -->
+<div id="registro" class="screen">
+
+  <div class="top-back" onclick="ir('login')">←</div>
+
+  <h2>Crear cuenta</h2>
+  <p class="sub">Completa tus datos para registrarte</p>
+
+  <input id="dni" maxlength="8" placeholder="DNI">
+  <input id="nombre" placeholder="Nombre completo">
+  <input id="apellido" placeholder="Apellido">
+  <input id="contacto" placeholder="Número telefónico">
+
+  <select id="rol">
+    <option value="">Tipo de cuenta</option>
+    <option value="usuario">Usuario</option>
+    <option value="policia">Policía</option>
+    <option value="bombero">Bombero</option>
+    <option value="hospital">Hospital</option>
+  </select>
+
+  <p id="errorRegistro"></p>
+
+  <button class="btn blue" onclick="registrar()">REGISTRARSE</button>
+  <button class="btn ghost" onclick="ir('login')">INICIAR SESIÓN</button>
+
+</div>
+
+<!-- 🏠 HOME -->
+<div id="home" class="screen">
+
+  <div class="logo-area">
+    <div class="logo-box">
+      <span class="material-symbols-outlined main-icon">shield</span>
+    </div>
+    <h1>SAFE ALERT 360</h1>
+    <p class="sub">Tu seguridad, nuestra prioridad</p>
+  </div>
+
+  <h3 id="mostrarRol"></h3>
+
+  <button class="btn blue" onclick="ir('policia')">
+    <span class="material-symbols-outlined icon">local_police</span>
+    Policía
+  </button>
+
+  <button class="btn red" onclick="ir('emergencias')">
+    <span class="material-symbols-outlined icon">medical_services</span>
+    Emergencias
+  </button>
+
+  <button class="btn orange" onclick="ir('bomberos')">
+    <span class="material-symbols-outlined icon">local_fire_department</span>
+    Bomberos
+  </button>
+
+  <div class="sos-container">
+    <div id="sosBtn" class="sos">SOS</div>
+    <p id="estado">Presiona 5 segundos</p>
+    <h2 id="contador"></h2>
+  </div>
+
+  <button class="btn ghost" onclick="cerrarSesion()">Cerrar sesión</button>
+
+</div>
+
+<!-- 🚓 POLICÍA -->
+<div id="policia" class="screen">
+  <div class="header blue">
+    <span onclick="volver()">←</span> Policía
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">person</span> Robo
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">warning</span> Asalto
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">emergency</span> Secuestro
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">groups</span> Violencia familiar
+  </div>
+</div>
+
+<!-- 🏥 EMERGENCIAS -->
+<div id="emergencias" class="screen">
+  <div class="header red">
+    <span onclick="volver()">←</span> Emergencias
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">car_crash</span> Accidente
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">favorite</span> Ataque cardíaco
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">healing</span> Herida grave
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">directions_run</span> Desmayo
+  </div>
+</div>
+
+<!-- 🚒 BOMBEROS -->
+<div id="bomberos" class="screen">
+  <div class="header orange">
+    <span onclick="volver()">←</span> Bomberos
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">local_fire_department</span> Incendio
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">gas_meter</span> Fuga de gas
+  </div>
+
+  <div class="item">
+    <span class="material-symbols-outlined">apartment</span> Derrumbe
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

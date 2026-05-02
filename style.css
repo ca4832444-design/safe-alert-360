@@ -1,0 +1,334 @@
+/* =========================
+   SAFE ALERT 360 - ORIGINAL PRO
+========================= */
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+}
+
+/* BODY (TU ORIGINAL) */
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+
+  background:
+  radial-gradient(circle at top,#0b56ff 0%,#07142f 28%,#02040a 65%,#000 100%);
+}
+
+/* =========================
+   PANTALLA
+========================= */
+.screen{
+  display:none;
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  padding:22px;
+  position:relative;
+}
+
+.screen.active{
+  display:block;
+  animation:entrada .45s ease;
+}
+
+@keyframes entrada{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* PC */
+@media(min-width:760px){
+  .screen{
+    min-height:860px;
+    border-radius:38px;
+    overflow:hidden;
+
+    background:
+    linear-gradient(180deg,
+    rgba(255,255,255,.05),
+    rgba(255,255,255,.02));
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 35px 60px rgba(0,0,0,.55),
+    inset 0 0 20px rgba(255,255,255,.03);
+  }
+}
+
+/* =========================
+   STATUS BAR
+========================= */
+.status-bar{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  opacity:.85;
+  margin-bottom:14px;
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo-area{
+  text-align:center;
+  margin-top:10px;
+}
+
+.logo-box{
+  margin:auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.main-icon{
+  font-size:70px;
+  color:#57b8ff;
+
+  text-shadow:
+  0 0 10px #00aaff,
+  0 0 25px rgba(0,150,255,0.6);
+}
+
+h1{
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.sub{
+  color:#d5ddff;
+  margin-top:8px;
+  font-size:14px;
+}
+
+h2{
+  text-align:center;
+  margin:20px 0 14px;
+  font-size:30px;
+}
+
+h3{
+  text-align:center;
+  color:#57b8ff;
+  margin:14px 0 18px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,select{
+  width:100%;
+  padding:16px;
+  margin:8px 0;
+  border:none;
+  border-radius:18px;
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  font-size:16px;
+  outline:none;
+}
+
+input::placeholder{
+  color:#ccd7ff;
+}
+
+select option{
+  color:#000;
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn{
+  width:100%;
+  padding:18px;
+  border:none;
+  border-radius:18px;
+  color:#fff;
+  font-size:18px;
+  font-weight:800;
+  margin-top:12px;
+  cursor:pointer;
+  transition:.25s;
+
+  box-shadow:
+  0 14px 28px rgba(0,0,0,.35);
+}
+
+.btn:hover{
+  transform:translateY(-2px) scale(1.02);
+}
+
+.btn:active{
+  transform:scale(.98);
+}
+
+.blue{
+  background:linear-gradient(90deg,#0055ff,#1f8bff);
+}
+
+.red{
+  background:linear-gradient(90deg,#b10022,#ff3450);
+}
+
+.orange{
+  background:linear-gradient(90deg,#c65400,#ff8900);
+}
+
+.ghost{
+  background:rgba(255,255,255,.06);
+}
+
+.big{
+  font-size:19px;
+}
+
+/* =========================
+   ICONOS
+========================= */
+.icon{
+  font-size:22px;
+  margin-right:10px;
+}
+
+/* =========================
+   ITEMS
+========================= */
+.item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:18px;
+  margin:12px 0;
+  border-radius:16px;
+  font-size:18px;
+
+  background:rgba(255,255,255,.05);
+
+  transition:.25s;
+
+  box-shadow:
+  0 10px 18px rgba(0,0,0,.25);
+}
+
+.item:hover{
+  transform:translateX(5px);
+  background:rgba(255,255,255,.09);
+}
+
+/* =========================
+   HEADER
+========================= */
+.header{
+  padding:18px;
+  border-radius:18px;
+  font-size:26px;
+  font-weight:900;
+  margin-bottom:20px;
+}
+
+.header span{
+  margin-right:12px;
+  cursor:pointer;
+}
+
+/* =========================
+   SOS
+========================= */
+.sos-container{
+  text-align:center;
+  margin-top:24px;
+}
+
+.sos{
+  width:190px;
+  height:190px;
+  margin:auto;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:58px;
+  font-weight:900;
+  cursor:pointer;
+  transition:.4s;
+
+  background:radial-gradient(circle,#ff4040,#a00000);
+  border:6px solid #ff6666;
+
+  box-shadow:0 0 35px rgba(255,0,0,.45);
+}
+
+.sos.active{
+  background:radial-gradient(circle,#00f07a,#00853a);
+  border-color:#00ff99;
+  box-shadow:0 0 35px rgba(0,255,130,.55);
+}
+
+#estado{
+  margin-top:14px;
+  color:#dce4ff;
+}
+
+#contador{
+  font-size:34px;
+  margin-top:6px;
+}
+
+/* =========================
+   ERRORES
+========================= */
+#errorLogin,
+#errorRegistro{
+  color:#ff6565;
+  font-weight:bold;
+  text-align:center;
+  min-height:24px;
+  margin-top:6px;
+}
+
+/* =========================
+   FLECHA
+========================= */
+.top-back{
+  font-size:28px;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  color:white;
+
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background-size: 400% 400%;
+  animation: fondoAnimado 10s ease infinite;
+}
+
+@keyframes fondoAnimado{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
